@@ -1,70 +1,121 @@
+
 # 📚 Biblioteca Digital
 
-Sistema de gestión de libros desarrollado con TypeScript. Este proyecto incluye un flujo básico de calidad DevOps: lint, formato, verificación de tipos, pruebas automatizadas, compilación y CI con GitHub Actions.
+Sistema de gestión de libros desarrollado con TypeScript. Este proyecto implementa un flujo de calidad DevOps que incluye análisis de código, formato, verificación de tipos, pruebas automatizadas, compilación e integración continua mediante GitHub Actions.
 
-<!-- Reemplaza USUARIO y REPOSITORIO por los valores de tu GitHub -->
-
-![CI](https://github.com/USUARIO/REPOSITORIO/actions/workflows/ci.yml/badge.svg?branch=main)
-[![Codecov](https://codecov.io/gh/USUARIO/REPOSITORIO/branch/main/graph/badge.svg)](https://codecov.io/gh/USUARIO/REPOSITORIO)
+![CI](https://github.com/nayelicvs2002-ship-it/biblioteca-digital/actions/workflows/ci.yml/badge.svg?branch=main)
+[![Codecov](https://codecov.io/gh/nayelicvs2002-ship-it/biblioteca-digital/branch/main/graph/badge.svg)](https://codecov.io/gh/nayelicvs2002-ship-it/biblioteca-digital)
 ![Node.js](https://img.shields.io/badge/Node.js-20+-green?logo=node.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?logo=typescript)
 
-## Funcionalidades
+## 📌 Funcionalidades
 
 - Registrar, listar, buscar, actualizar y eliminar libros.
-- Validación de datos de libros.
+- Validación de datos de los libros.
 - Pruebas automatizadas con Jest.
+- Verificación de calidad del código mediante ESLint y Prettier.
+- Integración continua con GitHub Actions.
 
-## Requisitos
+## 📋 Requisitos
 
-Node.js 20 o superior y npm.
+- Node.js 20 o superior.
+- npm.
 
-## Instalación y ejecución
+## 🚀 Instalación y ejecución
+
+Clonar el repositorio:
 
 ```bash
-git clone https://github.com/USUARIO/REPOSITORIO.git
-cd REPOSITORIO
+git clone https://github.com/nayelicvs2002-ship-it/biblioteca-digital.git
+```
+
+Ingresar a la carpeta del proyecto:
+
+```bash
+cd biblioteca-digital
+```
+
+Instalar las dependencias:
+
+```bash
 npm install
+```
+
+Ejecutar el proyecto:
+
+```bash
 npm run dev
 ```
 
-## Scripts
+## ⚙️ Scripts disponibles
 
-| Comando                 | Descripción                    |
-| ----------------------- | ------------------------------ |
-| `npm test`              | Ejecuta las pruebas            |
-| `npm run test:coverage` | Pruebas y cobertura            |
-| `npm run lint`          | Analiza código con ESLint      |
-| `npm run format`        | Formatea archivos con Prettier |
-| `npm run format:check`  | Verifica el formato            |
-| `npm run type-check`    | Verifica tipos TypeScript      |
-| `npm run build`         | Compila el proyecto            |
+| Comando | Descripción |
+|---|---|
+| `npm test` | Ejecuta las pruebas automatizadas. |
+| `npm run test:coverage` | Ejecuta las pruebas y genera el reporte de cobertura. |
+| `npm run lint` | Analiza el código con ESLint. |
+| `npm run format` | Formatea los archivos con Prettier. |
+| `npm run format:check` | Verifica el formato del código. |
+| `npm run type-check` | Verifica los tipos de TypeScript. |
+| `npm run build` | Compila el proyecto. |
 
-## Arquitectura
+## 🏗️ Arquitectura
 
-- `src/models`: modelo de datos del libro.
-- `src/services`: lógica de gestión de biblioteca.
-- `tests`: pruebas automatizadas.
+El proyecto está organizado en los siguientes componentes:
 
-## DevOps y calidad
+- `src/models`: contiene el modelo de datos del libro.
+- `src/services`: contiene la lógica de gestión de la biblioteca.
+- `tests`: contiene las pruebas automatizadas del sistema.
 
-GitHub Actions ejecuta lint, pruebas con cobertura y compilación. Husky automatiza verificaciones locales: pre-commit aplica ESLint y Prettier sobre archivos TypeScript staged; pre-push ejecuta verificación de tipos y pruebas.
+## 🔄 DevOps y calidad
 
-## Guía de contribución
+El proyecto implementa un flujo básico de DevOps para automatizar la calidad del software.
 
-1. Crear una rama para el cambio.
-2. Ejecutar lint, verificación de tipos, tests y build.
-3. Realizar commits con mensajes convencionales.
-4. Abrir Pull Request hacia `main`.
+### GitHub Actions
+
+El pipeline de integración continua se ejecuta automáticamente cuando se realizan cambios mediante `push` a las ramas `main` o `develop`, y cuando se crean Pull Requests hacia `main`.
+
+El pipeline contiene tres trabajos:
+
+1. **Lint:** verifica el formato, analiza el código y comprueba los tipos de TypeScript.
+2. **Test:** ejecuta las pruebas automatizadas con Jest, genera el reporte de cobertura y lo envía a Codecov.
+3. **Build:** compila el proyecto y guarda el resultado como artefacto.
+
+Los trabajos están relacionados mediante dependencias `needs`, de manera que cada etapa se ejecuta cuando las anteriores finalizan correctamente.
+
+### Husky y lint-staged
+
+Husky permite ejecutar verificaciones automáticas antes de realizar operaciones Git.
+
+- **Pre-commit:** utiliza lint-staged para ejecutar ESLint y Prettier sobre los archivos TypeScript preparados para el commit.
+- **Pre-push:** ejecuta `npm run type-check` y `npm test` antes de subir los cambios al repositorio.
+
+Estas herramientas ayudan a detectar errores antes de integrar modificaciones al proyecto.
+
+## 🤝 Guía de contribución
+
+Para contribuir al proyecto se recomienda seguir estos pasos:
+
+1. Crear una rama para desarrollar los cambios.
+2. Realizar las modificaciones necesarias.
+3. Ejecutar las verificaciones de calidad: lint, formato, type-check, tests y build.
+4. Realizar commits utilizando mensajes convencionales.
+5. Abrir un Pull Request hacia la rama `main`.
 
 ### Convención de commits
 
-| Prefijo     | Uso                   |
-| ----------- | --------------------- |
-| `feat:`     | Nueva funcionalidad   |
-| `fix:`      | Corrección de errores |
-| `docs:`     | Documentación         |
-| `test:`     | Pruebas               |
-| `refactor:` | Refactorización       |
-| `chore:`    | Mantenimiento         |
-| `ci:`       | Automatización CI     |
+| Prefijo | Uso |
+|---|---|
+| `feat:` | Nueva funcionalidad. |
+| `fix:` | Corrección de errores. |
+| `docs:` | Modificaciones en la documentación. |
+| `test:` | Incorporación o modificación de pruebas. |
+| `refactor:` | Refactorización del código. |
+| `chore:` | Tareas de mantenimiento. |
+| `ci:` | Cambios en la integración continua. |
+
+## 📊 Cobertura de pruebas
+
+La cobertura del proyecto se genera mediante Jest y se envía a Codecov para visualizar el porcentaje de código cubierto por las pruebas automatizadas.
+
+El estado de la integración continua y la cobertura se muestran mediante los badges ubicados al inicio de este documento.
