@@ -1,1 +1,0 @@
-const mensaje: string = ;
